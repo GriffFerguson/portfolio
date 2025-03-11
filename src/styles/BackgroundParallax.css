@@ -9,18 +9,23 @@
     overflow: hidden;
 }
 
-#bgp_layer3 {
+#bgp_layer4 {
     z-index: 1;
+    animation-duration: 12s;
+}
+
+#bgp_layer3 {
+    z-index: 2;
     animation-duration: 9.5s;
 }
 
 #bgp_layer2 {
-    z-index: 2;
+    z-index: 3;
     animation-duration: 7s;
 }
 
 #bgp_layer1 {
-    z-index: 3;
+    z-index: 4;
     animation-duration: 4s;
 }
 
@@ -36,6 +41,7 @@
     animation-play-state: running;
     animation-direction: normal;
     animation-duration: 1s;
+    /* transition: top .1s, left .1s; */
 }
 
 .bgp_layer1_star {
@@ -58,6 +64,14 @@
     background-color: rgb(180, 180, 180);
     width: 0.2vw;
     height: 0.2vw;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.bgp_layer4_star {
+    background-color: rgb(155, 155, 155);
+    width: 0.08vw;
+    height: 0.08vw;
     border-radius: 50%;
     position: absolute;
 }
