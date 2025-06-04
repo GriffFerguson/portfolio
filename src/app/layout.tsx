@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@/styles/global.css";
-import BackgroundParallax from "@/components/BackgroundParallax/BackgroundParallax";
+import "@/styles/global.scss";
 import Navbar from "@/components/Nav";
 
 export const metadata: Metadata = {
@@ -16,10 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <BackgroundParallax>
-          {/* <Navbar/> */}
-          {children}
-        </BackgroundParallax>
+        {children}
       </body>
     </html>
   );
