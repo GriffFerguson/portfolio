@@ -1,0 +1,36 @@
+:root, html, body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(4, 4, 7);
+    width:100vw;
+    min-height: 100vh;
+    font-size: 18px;
+}
+
+@mixin stock-text {
+    color: white;
+    font-family: "Nunito", Helvetica, sans-serif;
+}
+
+h1 {
+    @include stock-text();
+    font-weight: bold;
+    font-size: 60px;
+    text-align: center;
+}
+
+p {
+    @include stock-text();
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.emphasized {
+    font-weight: 700;
+    text-align: center;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url(../assets/Nunito-VariableFont_wght.ttf);
+}
