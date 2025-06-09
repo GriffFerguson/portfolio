@@ -10,7 +10,7 @@ export default function Spotlight({children}: {children: React.ReactNode}) {
     return (
         <div id="spotlight-container" style={colorVariableStyle} >
             <div id="ground-area">
-                <div id="main-shadow">
+                <div id="main-shadow" aria-hidden="true">
                     {children}
                 </div>
                 <main>

@@ -1,0 +1,32 @@
+nav#main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 96vw;
+    height: 3rem;
+    padding: 0 2vw;
+    background-color: rgba(0,0,0,0.5);
+    opacity: 50%;
+    transition: opacity 200ms, background-color 200ms;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5rem;
+
+    &:hover {
+        background-color: rgba(0,0,0,1);
+        opacity: 100%;
+    }
+
+    a {
+        text-decoration: none;
+
+        &:hover {
+            font-weight: 800;
+        }
+    }
+}
+

@@ -3,7 +3,7 @@ import "@/styles/global.scss";
 import Navbar from "@/components/Nav";
 
 export const metadata: Metadata = {
-  title: "GriffsVoid",
+  title: "The Website of Griffin Ferguson",
   description: "Internet void of Griffin Ferguson",
 };
 
@@ -15,6 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Navbar />
         {children}
       </body>
     </html>
