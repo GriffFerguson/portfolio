@@ -30,9 +30,10 @@ export default async function Layout({
                             media: Media
                             id?: string
                         }[]
+                        console.log(item.slug)
 
                         return (
-                            <PortfolioItem key={item.id} link={`/portfolio/${item.id}`} title={item.title} img={images[0].media.url!}>
+                            <PortfolioItem key={item.slug} link={`/portfolio/${item.slug}`} title={item.title} img={images[0].media.url!}>
                                 {(item.role || item.location) && <p>
                                     {item.role && <span>{item.role}</span>}
                                     {(item.role && item.location) && <br/>}

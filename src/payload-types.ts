@@ -205,7 +205,7 @@ export interface PortfolioItem {
     media: string | Media;
     id?: string | null;
   }[];
-  slug?: string | null;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }

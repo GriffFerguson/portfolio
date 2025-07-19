@@ -77,8 +77,13 @@ nav#portfolio-grid {
     backdrop-filter: blur(12px);
 
     main {
-        margin: 0 25%;
-        width: 50%;
+        padding: 2rem 0;
+        margin: 0 20%;
+    }
+
+    h2 {
+        margin: 0.6rem 0;
+        font-size: 2.2rem;
     }
 
     // portfolio home page header
@@ -99,6 +104,26 @@ nav#portfolio-grid {
             cursor: pointer;
 
             // animation: arrow-bounce 5s ease-in-out 0s infinite alternate;
+        }
+    }
+
+    .back-button {
+        position: absolute;
+        top: 3rem;
+        left: 1rem;
+    }
+
+    .summary {
+        display: grid;
+        grid-template-columns: 49.5% 49.5%;
+        gap: 1%;
+        padding: 1rem 0;
+        margin: 5rem 0;
+        border-top: 4px solid white;
+        border-bottom: 4px solid white;
+
+        p {
+            margin: 0.5rem 0;
         }
     }
 }

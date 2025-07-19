@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { PortfolioItems } from './collections/PortfolioItem'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -30,4 +31,16 @@ export default buildConfig({
     }),
     // sharp,
     plugins: [],
+    email: nodemailerAdapter({
+        defaultFromAddress: "cms@griffsvoid.org",
+        defaultFromName: "GriffsVoid CMS",
+        transportOptions: {
+            host: process.env.EMAIL_HOSTNAME,
+            port: process.env.EMAIL_PORT,
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASSWORD
+            }
+        }
+    })
 })

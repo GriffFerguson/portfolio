@@ -9,21 +9,22 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.42.0",
-    "@payloadcms/next": "^3.42.0",
-    "@payloadcms/richtext-lexical": "^3.42.0",
-    "graphql": "^16.8.1",
+    "@payloadcms/db-mongodb": "^3.48.0",
+    "@payloadcms/email-nodemailer": "^3.48.0",
+    "@payloadcms/next": "^3.48.0",
+    "@payloadcms/richtext-lexical": "^3.48.0",
+    "graphql": "^16.11.0",
     "next": "15.3.3",
-    "payload": "^3.42.0",
+    "payload": "^3.48.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "sass": "^1.89.1"
+    "sass": "^1.89.2"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^20.19.9",
     "@types/react": "19.1.6",
     "@types/react-dom": "19.1.5",
-    "typescript": "^5"
+    "typescript": "^5.8.3"
   },
   "packageManager": "pnpm@9.9.0+sha512.60c18acd138bff695d339be6ad13f7e936eea6745660d4cc4a776d5247c540d0edee1a563695c183a66eb917ef88f2b4feb1fc25f32a7adcadc7aaf3438e99c1",
   "pnpm": {

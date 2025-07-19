@@ -1,4 +1,5 @@
-import type { CollectionBeforeChangeHook, CollectionConfig } from "payload";
+import { SlugField } from "@/app/utilities/slug";
+import type { CollectionConfig } from "payload";
 
 export const PortfolioItems: CollectionConfig = {
     slug: "portfolio-items",
@@ -119,7 +120,8 @@ export const PortfolioItems: CollectionConfig = {
                     label: "Project Write-up",
                     admin: {
                         description: "Full, detailed write-up/article of the project"
-                    }
+                    },
+                    required: true
                 },
                 {
                     type: "array",
@@ -137,13 +139,7 @@ export const PortfolioItems: CollectionConfig = {
                     required: true
                 }
             ]
-        }, {
-            type: "text",
-            hidden: true,
-            name: "slug",
-        }
+        },
+        SlugField("title")
     ],
-    hooks: {
-        // beforeValidate: [beforeValidateHook]
-    }
 }
