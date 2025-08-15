@@ -11,11 +11,6 @@ type Params = {
     }>
 }
 
-let demo = {
-    title: "\"The Little Mermaid\"",
-    description: "Musical production at Stratford High School."
-}
-
 export async function generateMetadata({params}: Params): Promise<Metadata> {
     const projectSlug = (await params).projectSlug;
     const payload = await getPayload({config});
@@ -62,7 +57,7 @@ export default async function Page({params}: Params) {
     return (
         <>
             <h1>{project.title}</h1>
-            <div className="summary">
+            <div className="summary bi-fold">
                 <article>
                     {project.location && <p><b>Location:</b> {project.location}<br/></p>}
                     {project.role && <p><b>Role:</b> {project.role}<br/></p>}

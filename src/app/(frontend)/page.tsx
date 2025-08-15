@@ -6,15 +6,15 @@ export default function Home() {
         <Spotlight>
             <h1>Hi, I'm Griffin Ferguson.</h1>
             <p className="emphasized">
-                Entreprenuer
-                &#8226;
-                System Administrator
-                &#8226;
-                Full-stack Web Developer
-                &#8226;
                 Lighting Designer
                 &#8226;
                 Entertainment Electrician
+                &#8226;
+                Full-stack Web Developer
+                &#8226;
+                System Administrator
+                &#8226;
+                Entrepreneur
             </p>
             <p>
                 I use technology to entertain, inspire, and educate. My experiences in entertainment, engineering, and business allow me to have a one-of-a-kind viewpoint in the completion of projects, ranging from award-winning theatrical productions, to custom software solutions for complex problems, to pioneering community-outreach programs.
