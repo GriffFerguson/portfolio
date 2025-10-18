@@ -3,8 +3,8 @@ import "@/styles/global.scss";
 import Navbar from "@/components/Nav";
 
 export const metadata: Metadata = {
-  title: "The Website of Griffin Ferguson",
-  description: "Internet void of Griffin Ferguson",
+  title: "Griffin Ferguson Design",
+  description: "Lighting design by Griffin Ferguson",
 };
 
 export default function RootLayout({

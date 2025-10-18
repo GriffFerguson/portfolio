@@ -1,0 +1,61 @@
+#background-slideshow-wrapper {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+
+        transform: translateX(0);
+        transition: transform 900ms ease-in-out;
+
+        &.transition {
+            transform: translateX(-100vw);
+        }
+    }
+}
+
+#background-slideshow-main {
+    position: absolute;
+    z-index: 10;
+    height: 100%;
+
+    header {
+        padding: 2vw;
+        // padding-right: 35vw;
+        width: 70vw;
+        height: 70%;
+
+        mask: linear-gradient(180deg, black 60vh, transparent);
+        font-size: 2rem;
+        background: linear-gradient(90deg, rgba(0,0,0,0.4) 40%, transparent);
+
+
+        h1 {
+            text-align: left;
+            font-size: 2.3em;
+        }
+        .tagline {
+            font-size: 1.1em;
+            font-weight: 300;
+            margin: 0.8em 0; 
+        }
+    }
+    section {
+        min-height: 60%;
+        width: 80vw;
+        padding: 10vh 10vw;
+        padding-top: 30vh;
+
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        mask: linear-gradient(0deg, rgb(0,0,0) 70%, transparent);
+        background: linear-gradient(0deg, rgba(0,0,0, 0.3) 70%, transparent);
+    }
+
+}

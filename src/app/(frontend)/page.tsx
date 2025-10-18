@@ -1,28 +1,34 @@
-import Spotlight from "@/components/Spotlight/Spotlight";
+import BackgroundSlideshow from "@/components/BackgroundSlideshow";
 import Link from "next/link";
 
 export default function Home() {
     return (
-        <Spotlight>
-            <h1>Hi, I'm Griffin Ferguson.</h1>
-            <p className="emphasized">
-                Lighting Designer
-                &#8226;
-                Entertainment Electrician
-                &#8226;
-                Full-stack Web Developer
-                &#8226;
-                System Administrator
-                &#8226;
-                Entrepreneur
-            </p>
-            <p>
-                I use technology to entertain, inspire, and educate. My experiences in entertainment, engineering, and business allow me to have a one-of-a-kind viewpoint in the completion of projects, ranging from award-winning theatrical productions, to custom software solutions for complex problems, to pioneering community-outreach programs.
-            </p>
-            <div id="quick-links">
-                <Link href="/about">About me</Link>
-                <Link href="/portfolio">Portfolio</Link>
-            </div>
-        </Spotlight>
+        <BackgroundSlideshow>
+            <header>
+                <h1>Griffin Ferguson</h1>
+                <p className="tagline">Lighting Designer</p>
+                <p role="navigation">
+                    <Link href="/#about">About</Link>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <Link href="/portfolio">Portfolio</Link>
+                </p>
+            </header>
+            <section>
+                <h2 id="about">About</h2>
+                <p>Griffin Ferguson is a Texas/Illinois-based lighting designer dedicated to creating artful, immersive, and atmospheric experiences to assist in engaging the audience in the story being told on stage. He believes lighting is a tool to blend all artistic elements together into a single fictional world. He has worked on shows with a variety of different needs and scales, ranging from small touring one-act plays, to black boxes, to high-end musical plots, and everything in between.</p>
+                <p>
+                    He is currently receiving his BFA in Theatre with a concentrating in Lighting Design & Technology from the University of Illinois Urbana-Champaign, where he works as a lighting technician in the Krannert Center for Performing Arts. In addition to furthering his skills in lighting design, he aims to become more proficient in areas related to projections, rigging, and special effects.
+                    <br/>
+                    Before moving to Illinois, he worked a variety of freelance design jobs for schools in his local area.
+                </p>
+                <p>In 2025, he was recognized with the Outstanding Lighting Design award at the Tommy Tune Awards, a city-wide theatrical awards competition in Houston, Texas.</p>
+                <h2>Contact</h2>
+                <p>
+                    <b>Email:</b> <a href="mailto:griffinferguson.us@gmail.com">griffinferguson.us@gmail.com</a>
+                    <br/>
+                    <b>Phone:</b> (832) 888-1184 <em>(text is preferred over non-scheduled calls)</em>
+                </p>
+            </section>
+        </BackgroundSlideshow>
     );
 }

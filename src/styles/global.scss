@@ -19,11 +19,6 @@
     text-align: center;
 }
 
-main {
-        padding: 4rem 0;
-        margin: 0 20%;
-}
-
 h1 {
     @include heading(3.35rem);
 }
