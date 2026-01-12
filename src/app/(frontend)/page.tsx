@@ -11,6 +11,8 @@ export default function Home() {
                     <Link href="/#about">About</Link>
                     &nbsp;&nbsp;|&nbsp;&nbsp;
                     <Link href="/portfolio">Portfolio</Link>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <Link href="/resume">Resume</Link>
                 </p>
             </header>
             <section>

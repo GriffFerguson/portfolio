@@ -7,6 +7,7 @@ export default function Navbar() {
             <Link href={"/"}>Home</Link>
             <Link href={"/#about"}>About</Link>
             <Link href={"/portfolio"}>Portfolio</Link>
+            <Link href={"/resume"}>Resume</Link>
         </nav>
     )
 }

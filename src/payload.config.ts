@@ -5,7 +5,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 // import sharp from 'sharp'
-
+console.log(process.env)
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { PortfolioItems } from './collections/PortfolioItem'
@@ -31,16 +31,16 @@ export default buildConfig({
     }),
     // sharp,
     plugins: [],
-    email: nodemailerAdapter({
-        defaultFromAddress: "cms@griffsvoid.org",
-        defaultFromName: "GriffsVoid CMS",
-        transportOptions: {
-            host: process.env.EMAIL_HOSTNAME,
-            port: process.env.EMAIL_PORT,
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASSWORD
-            }
-        }
-    })
+    // email: nodemailerAdapter({
+    //     defaultFromAddress: "cms@griffsvoid.org",
+    //     defaultFromName: "GriffsVoid CMS",
+    //     transportOptions: {
+    //         host: process.env.EMAIL_HOSTNAME,
+    //         port: process.env.EMAIL_PORT,
+    //         auth: {
+    //             user: process.env.EMAIL_USER,
+    //             pass: process.env.EMAIL_PASSWORD
+    //         }
+    //     }
+    // })
 })

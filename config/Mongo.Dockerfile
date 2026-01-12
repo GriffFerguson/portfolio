@@ -10,11 +10,13 @@ ARG MONGO_USER
 ARG MONGO_PASSWORD
 
 WORKDIR /docker-entrypoint-initdb.d
-RUN echo "MONGO_INITDB_ROOT_USERNAME=$MONGO_INITDB_ROOT_USERNAME" >> .env && \
-    echo "MONGO_INITDB_ROOT_PASSWORD=$MONGO_INITDB_ROOT_PASSWORD" >> .env && \
-    echo "MONGO_INITDB_ROOT_DATABASE=$MONGO_INITDB_ROOT_DATABASE" >> .env && \
-    echo "MONGO_USER=$MONGO_USER" >> .env && \
-    echo "MONGO_PASSWORD=$MONGO_PASSWORD" >> .env
+RUN cat /run/secrets >> .env && \
+    cat /run/secrets >> .env && \
+    cat /run/secrets >> .env && \
+    cat /run/secrets >> .env && \
+    cat /run/secrets >> .env
+
+RUN echo ".env contents:" && cat .env
 
 ENTRYPOINT [ "bash", "/usr/local/bin/docker-entrypoint.sh" ]
 EXPOSE 27017
