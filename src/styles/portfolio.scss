@@ -81,38 +81,57 @@ nav#portfolio-grid {
         font-size: 2.2rem;
     }
 
-    // portfolio home page header
-    header.portfolio-home {
-        width: 50vw;
-        height: 40vh;
-        margin: 30vh 25vw;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-
-        p:nth-of-type(2) {
-            margin: 0;
-            text-align: center;
-            font-size: 3rem;
-            color: rgb(200,200,200);
-            cursor: pointer;
-
-            // animation: arrow-bounce 5s ease-in-out 0s infinite alternate;
-        }
-    }
-
     .back-button {
         position: absolute;
         top: 3rem;
         left: 1rem;
     }
 
-    .summary {
+    main {
         padding: 1rem 0;
         margin: 5rem 0;
-        border-top: 4px solid white;
-        border-bottom: 4px solid white;
+
+        section {
+            margin: 0 20%;
+        }
+
+        hr {
+            width: 90%;
+            height: 1px;
+            background-color: white;
+            color: white
+        }
+
+        .image-gallery {
+            margin: 0 15%;
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            height: auto;
+            gap: 1%;
+            justify-content: center;
+
+            .portfolio-image {
+                width: 49.5%;
+                height: auto;
+                margin: 0;
+                overflow: hidden;
+                
+                img {
+                    width: 100%;
+                    cursor: pointer;
+
+                    transition: margin 0.5s, width 0.5s;
+
+                    &:hover{
+                        width: 110%;
+                        margin-left: -5%;
+                        margin-top: -5%;
+                    }
+                }
+            }
+        }
 
         p {
             margin: 0.5rem 0;
@@ -120,12 +139,33 @@ nav#portfolio-grid {
     }
 }
 
-@keyframes arrow-bounce {
-    from {
-        transform: translateY(0%);
-    }
+#image-viewer {
+    @include full-absolute();
+    position: fixed;
+    background-color: rgba(0,0,0,0.8);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    to {
-        transform: translateY(50%);
+    .image-wrapper {
+        width: 80%;
+        position: relative;
+
+        #image-viewer-close {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 1.7rem;
+            margin: 0;
+            padding: 1rem;
+            border-bottom-left-radius: 50%;
+            background: linear-gradient(45deg,rgba(255, 255, 255, 0) 10%, rgba(44, 44, 44, 0) 30%, rgb(48, 48, 48) 100%);
+            cursor: pointer;
+        }
+
+        img {
+            width: 100%;
+        }
     }
 }

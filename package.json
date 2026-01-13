@@ -6,16 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "generator": "node generator/server.js"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.48.0",
-    "@payloadcms/email-nodemailer": "^3.48.0",
-    "@payloadcms/next": "^3.48.0",
-    "@payloadcms/richtext-lexical": "^3.48.0",
-    "graphql": "^16.11.0",
     "next": "15.3.3",
-    "payload": "^3.48.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "sass": "^1.89.2"
@@ -24,6 +19,7 @@
     "@types/node": "^20.19.9",
     "@types/react": "19.1.6",
     "@types/react-dom": "19.1.5",
+    "formidable": "^3.5.4",
     "typescript": "^5.8.3"
   },
   "packageManager": "pnpm@10.18.3+sha512.bbd16e6d7286fd7e01f6b3c0b3c932cda2965c06a908328f74663f10a9aea51f1129eea615134bf992831b009eabe167ecb7008b597f40ff9bc75946aadfb08d",

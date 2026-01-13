@@ -8,9 +8,10 @@ export default function PortfolioItemDisplayLayout({
     return (
         <div id="content-container">
             <Link className="back-button" href="/portfolio">&#x2190; Go back</Link>
-            <main>
-                {children}
-            </main>
+            {children}
+            {/* <main>
+                
+            </main> */}
         </div>
     )
 }

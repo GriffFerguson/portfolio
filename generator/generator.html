@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplistic Portfolio Item Generator</title>
+    <link href="./stylesheet.css" rel="stylesheet">
+</head>
+<body>
+    <h1>Simplistic Portfolio Item Generator</h1>
+    <form action="./submission" method="post" enctype="multipart/form-data">
+        <label>Show Name: <input name="showName"></label>
+        <label>Location: <input name="location"></label>
+        <label>Role: <input name="role"></label>
+        <label>Start Date: <input name="startDate" type="date"></label> 
+        <label>End Date: <input name="endDate" type="date"></label>
+        <label>Description: <input name="description" type="text"></label>
+        <label>Extra Information:<br/><textarea name="extrainfo"></textarea></label>
+        <label>Images: <input multiple type="file" name="images"></label>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
