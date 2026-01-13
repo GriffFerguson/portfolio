@@ -1,11 +1,12 @@
-main.about { 
-    #portrait {
-        margin: 0 10%;
-        width: 80%;
-        border-radius: 5vw;
-    }
-    
-    h1, h2 {
-        text-align: left;
+#about {
+    &-content {
+        display: grid;
+        grid-template-columns: 14% 84%;
+        gap: 2%;
+
+        img {
+            width: 100%;
+            border-radius: 50%;
+        }
     }
 }

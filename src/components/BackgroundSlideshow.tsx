@@ -6,21 +6,35 @@ const Images: Array<{src: string, alt: string}> = [
     // {src: "/lonestar_maintenance.jpg", alt: "A moving light undergoing maintenance."},
     {src: "/hc_movers.jpg", alt: "A colorful display of moving lights with haze."},
     {src: "/bye_bye_birdie1.jpg", alt: "Production of Bye Bye Birdie. Photography by Suzann Herrmann."},
-    {src: "/bye_bye_birdie2.jpg", alt: "Production of Bye Bye Birdie. Photography by Suzann Herrmann."},
+    // {src: "/bye_bye_birdie2.jpg", alt: "Production of Bye Bye Birdie. Photography by Suzann Herrmann."},
     {src: "/bye_bye_birdie3.jpg", alt: "Production of Bye Bye Birdie. Photography by Suzann Herrmann."},
     {src: "/bye_bye_birdie4.jpg", alt: "Production of Bye Bye Birdie. Photography by Suzann Herrmann."},
+    {src: "/clue1.png", alt: "Production of Clue."},
+    {src: "/clue2.jpg", alt: "Production of Clue."},
+    {src: "/tptgw1.jpg", alt: "Production of The Play That Goes Wrong."},
+    {src: "/tptgw2.jpg", alt: "Production of The Play That Goes Wrong."},
+    {src: "/tlm1.jpg", alt: "Production of The Little Mermaid."},
+    {src: "/tlm2.jpg", alt: "Production of The Little Mermaid."},
+    {src: "/mamma-mia1.jpg", alt: "Production of Mamma Mia."},
+    {src: "/mamma-mia2.jpg", alt: "Production of Mamma Mia."},
+    {src: "/mamma-mia3.jpg", alt: "Production of Mamma Mia."},
 ]
 
 const InitialZIndex = 0;
 
 export default function BackgroundSlideshow({children}: {children: ReactNode}) {
-    console.log("test")
+    let usedNumbers = new Array<number>();
     const [order, setOrder] = useState(Images.map((image, i) => {
-        return i;
+        let randNum = Math.floor(Math.random() * Images.length);
+        while (usedNumbers.indexOf(randNum) != -1) {
+            randNum = Math.floor(Math.random() * Images.length)
+        }
+        return randNum;
+        // return i;
     }))
     const elems = Images.map((image, i) => {
         return <BackgroundImage src={image.src} alt={image.alt} order={order[i]} key={i} />;
-    })
+    }) 
 
     useEffect(() => {
         setTimeout(() => {
@@ -28,9 +42,6 @@ export default function BackgroundSlideshow({children}: {children: ReactNode}) {
                 return currentPlace - 1 < -1 ? Images.length - 2 : currentPlace - 1;
             });
             setOrder(tempOrder);
-
-            console.log(tempOrder, order);
-
         }, 10000)
     }, [order]);
     
