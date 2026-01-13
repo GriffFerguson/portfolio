@@ -91,6 +91,7 @@ nav#portfolio-grid {
         position: absolute;
         top: 3rem;
         left: 1rem;
+        z-index: 999;
     }
 
     main {
@@ -172,7 +173,8 @@ nav#portfolio-grid {
         }
 
         img {
-            width: 100%;
+            max-width: 100%;
+            width: auto;
         }
     }
 }

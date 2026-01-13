@@ -21,6 +21,7 @@ export default async function Layout({
                                     {item.location && <span>{item.location}</span>}
                                 </p>}
                                 {item.description && <p>{item.description}</p>}
+                                <p>{item.dates.start} - {item.dates.end}</p>
                             </PortfolioItem>
                         )
                     })}
