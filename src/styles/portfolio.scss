@@ -76,6 +76,12 @@ nav#portfolio-grid {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
 
+    .relative-positioner {
+        height: 100%;
+        position: relative;
+        overflow: auto;
+    }
+
     h2 {
         margin: 0.6rem 0;
         font-size: 2.2rem;
@@ -111,6 +117,7 @@ nav#portfolio-grid {
             height: auto;
             gap: 1%;
             justify-content: center;
+            align-items: center;
 
             .portfolio-image {
                 width: 49.5%;
@@ -143,13 +150,13 @@ nav#portfolio-grid {
     @include full-absolute();
     position: fixed;
     background-color: rgba(0,0,0,0.8);
-    z-index: 999;
+    z-index: 999999;
     display: flex;
     justify-content: center;
     align-items: center;
 
     .image-wrapper {
-        width: 80%;
+        width: 77%;
         position: relative;
 
         #image-viewer-close {

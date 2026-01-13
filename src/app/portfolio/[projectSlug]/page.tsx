@@ -1,5 +1,6 @@
 import PortfolioImage from "@/components/Portfolio/PortfolioImage";
 import { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 const items: PortfolioItem[] = require("../../portfolio.json");
 
@@ -15,7 +16,6 @@ export async function generateMetadata({params}: Params): Promise<Metadata> {
     const project = items.find(item => {
         return item.slug === projectSlug
     })!;
-    console.log(project)
 
     return {
         title: `${project.showName} | Griffin Ferguson's Portfolio`,
@@ -30,7 +30,7 @@ export default async function Page({params}: Params) {
     })!;
 
     return (
-        <>
+        <div className="relative-positioner">
             <h1>{project.showName}</h1>
             <main>
                 <section className="bi-fold">
@@ -42,8 +42,8 @@ export default async function Page({params}: Params) {
                         </p>}
                     </article>
                     <article>
-                        {project.description && <p>{project.description}</p>}
-                        {project.extraInformation && <p>{project.extraInformation}</p>}
+                        {project.description && <p>{renderText(project.description)}</p>}
+                        {project.extraInformation && <p>{renderText(project.extraInformation)}</p>}
                     </article>
                 </section>
                 <hr></hr>
@@ -53,6 +53,16 @@ export default async function Page({params}: Params) {
                     })}
                 </section>
             </main>
-        </>
+        </div>
     )
+}
+
+function renderText(string: string) {
+    let arr = string.replace(/\\r\\n/g, "\n").split("\n");
+    return arr.map((str, index) => {
+        return <Fragment key={index}>
+            <span>{str}</span>
+            {index != arr.length - 1 && <br/>}
+        </Fragment>
+    })
 }
