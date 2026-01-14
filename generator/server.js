@@ -42,7 +42,6 @@ async function submissionHandler(req) {
     } catch(err) {
         console.error(err);
     }
-    console.log(JSON.stringify({ fields, files }));
     let slug = generateSlug(fields);
     
     // process images
@@ -64,6 +63,7 @@ async function submissionHandler(req) {
     // create portfolio item object
     let item = {
         slug: slug,
+        type: fields.type[0],
         showName: fields.showName[0],
         location: fields.location[0],
         role: fields.role[0],
@@ -76,6 +76,7 @@ async function submissionHandler(req) {
         photographer: fields.photographer[0],
         images: imagePaths
     }
+    console.log(item);
     db.push(item);
     writeFileSync(dbFile, JSON.stringify(db), {encoding: "utf-8"});
     return item;
