@@ -46,7 +46,7 @@ async function submissionHandler(req) {
     
     // process images
     if (existsSync(join(__dirname, "../public", slug))) {
-        slug += `-${fields.location[0].toLowerCase().replace(/\s/g, "-")}`;
+        slug += `-${fields.location[0].toLowerCase().replace(/,|&|-|'|"|\?|!|\/|\\/gm, "").replace(/\s/g, "-")}`;
     }
 
     let imageDir = join(__dirname, "../public", slug)
@@ -78,6 +78,22 @@ async function submissionHandler(req) {
     }
     console.log(item);
     db.push(item);
+
+    // order items from most recent to oldest
+    for (var i = 0; i < db.length; i++) {
+        let [month, year] = toNumericDate(db[i].dates.end);
+        for (var j = 0; j < db.length; j++) {
+            let [comparisonMonth, comparisonYear] = toNumericDate(db[j].dates.end);
+
+            // || month < comparisonMonth
+            if (year <= comparisonYear) {
+                let temp = db[i];
+                db[i] = db[j];
+                db[j] = temp;
+                break;
+            }
+        }
+    }
     writeFileSync(dbFile, JSON.stringify(db), {encoding: "utf-8"});
     return item;
 }
@@ -90,8 +106,53 @@ function toDateString(date) {
     });
 }
 
+function toNumericDate(date) {
+    let [month, year] = date.split(" ");
+    let monthNum = 0;
+    switch (month) {
+        case "January":
+            monthNum = 1;
+            break;
+        case "February":
+            monthNum = 2;
+            break;
+        case "March":
+            monthNum = 3;
+            break;
+        case "April":
+            monthNum = 4;
+            break;
+        case "May":
+            monthNum = 5;
+            break;
+        case "June":
+            monthNum = 6;
+            break;
+        case "July":
+            monthNum = 7;
+            break;
+        case "August":
+            monthNum = 8;
+            break;
+        case "September":
+            monthNum = 9;
+            break;
+        case "October":
+            monthNum = 10;
+            break;
+        case "November":
+            monthNum = 11;
+            break;
+        case "December":
+            monthNum = 12;
+            break;
+    }
+    
+    return [monthNum, parseInt(year)];
+}
+
 function generateSlug(fields) {
-    let name = fields.showName[0].toLowerCase().replace(/,|&|-|'|"/gm, "").replace(/\s/g, "-");
+    let name = fields.showName[0].toLowerCase().replace(/,|&|-|'|"|\?|!|\/|\\/gm, "").replace(/\s/g, "-");
     let year = fields.endDate[0].split("-")[0];
     return `${name}-${year}`;
 }
