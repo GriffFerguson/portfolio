@@ -1,6 +1,7 @@
 [
     {
         "slug": "the-little-mermaid-2025",
+        "type": "musical",
         "showName": "The Little Mermaid",
         "location": "Stratford Playhouse, Houston, Texas",
         "role": "Co-Lighting Designer & Master Electrician",
@@ -8,8 +9,9 @@
             "start": "December 2024",
             "end": "February 2025"
         },
-        "description": "",
+        "description": "Winner: Outstanding Lighting Design, Tommy Tune Awards 2025",
         "extraInformation": "Director: CeCe Prudhomme\r\nTechnical Director & Scenic Design: David Clayton\r\nLighting Designer: Griffin Ferguson & Anthony Marinaro\r\nAssistant Lighting Designer: Carleigh Nickel",
+        "photographer": "Hallie Keller",
         "images": [
             "/the-little-mermaid-2025/the-little-mermaid-2025_pic1.jpg",
             "/the-little-mermaid-2025/the-little-mermaid-2025_pic2.jpg",
@@ -33,11 +35,13 @@
             "/the-little-mermaid-2025/the-little-mermaid-2025_pic20.jpg",
             "/the-little-mermaid-2025/the-little-mermaid-2025_pic21.jpg",
             "/the-little-mermaid-2025/the-little-mermaid-2025_pic22.jpg",
-            "/the-little-mermaid-2025/the-little-mermaid-2025_pic23.jpg"
+            "/the-little-mermaid-2025/the-little-mermaid-2025_pic23.jpg",
+            "/the-little-mermaid-2025/little_mermaid1.jpg"
         ]
     },
     {
         "slug": "mamma-mia-2024",
+        "type": "musical",
         "showName": "Mamma Mia",
         "location": "Stratford Playhouse, Houston, Texas",
         "role": "Co-Lighting Designer & Master Electrician",
@@ -47,6 +51,7 @@
         },
         "description": "",
         "extraInformation": "Director: Alyssa Rosner\r\nTechnical Director & Scenic Design: David Clayton\r\nLighting Designer: Griffin Ferguson & Anthony Marinaro\r\nAssistant Lighting Designer: Carleigh Nickel ",
+        "photographer": "Hallie Keller",
         "images": [
             "/mamma-mia-2024/mamma-mia-2024_pic1.jpg",
             "/mamma-mia-2024/mamma-mia-2024_pic2.jpg",
@@ -79,6 +84,32 @@
             "/mamma-mia-2024/mamma-mia-2024_pic29.jpg",
             "/mamma-mia-2024/mamma-mia-2024_pic30.jpg",
             "/mamma-mia-2024/mamma-mia-2024_pic31.jpg"
+        ]
+    },
+    {
+        "slug": "love-death-and-the-prom-2024",
+        "type": "play",
+        "showName": "Love, Death, and the Prom",
+        "location": "Northbrook High School, Houston, Texas",
+        "role": "Technical Consultant & Lighting Designer",
+        "dates": {
+            "start": "September 2024",
+            "end": "December 2024"
+        },
+        "description": "",
+        "extraInformation": "Northbrook High School's auditorium is a highly outdated and technically limited space. A variety of half complete upgrades, obsolete architecture, and lack of training provided to technical staff made this a difficult to utilize space for the occupying company.\r\nI was originally brought in to assist with general technical problems related to Northbrook's lighting system, specifically regarding networking, and educate their student team on best practices related to planning, hanging, and focusing plots in addition to basic maintenance of fixtures and design techniques. I ended up staying on the team through the production of this play, assisting and overseeing the student team throughout the process.\n\nDirector: Ebony Humphreys\r\nTechnical Direction & Scenic Design: Gina Macovei\r\nLighting Design & Master Electrician: Griffin Ferguson\r\nSound Design: Grace Abdelnour\r\n\r\nNote: No professional photographer was present, and therefore pictures are of a lower quality.",
+        "photographer": "",
+        "images": [
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic3.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic1.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic2.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic4.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic5.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic6.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic7.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic8.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic9.jpg",
+            "/love-death-and-the-prom-2024/love-death-and-the-prom-2024_pic10.jpg"
         ]
     }
 ]
