@@ -11,5 +11,5 @@ type PortfolioItem = {
     images: string[],
     photographer: string,
     slug: string,
-    type: "musical" | "play"
+    type: "musical" | "play" | "concept" | "other"
 }
