@@ -171,8 +171,10 @@ nav#portfolio-grid {
             font-size: 1.7rem;
             margin: 0;
             padding: 1rem;
-            border-bottom-left-radius: 50%;
-            background: linear-gradient(45deg,rgba(255, 255, 255, 0) 10%, rgba(44, 44, 44, 0) 30%, rgb(48, 48, 48) 100%);
+            // border-bottom-left-radius: 50%;
+            // background: linear-gradient(45deg,rgba(255, 255, 255, 0) 10%, rgba(44, 44, 44, 0) 30%, rgb(0, 0, 0) 100%);
+            background: radial-gradient(circle,rgba(8, 8, 8, 0.55) 0%, rgba(255, 255, 255, 0) 60%);
+            background-size: 3.3ch auto;
             cursor: pointer;
         }
 

@@ -24,7 +24,7 @@ export default function PortfolioImage({path, showName}: {path: string, showName
         >
             <div className="image-wrapper">
                 <img src={path} alt={altText} />
-                <p id="image-viewer-close">X</p>
+                <p id="image-viewer-close" title="Close">X</p>
             </div>
         </div>}
     </>

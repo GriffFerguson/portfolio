@@ -1,7 +1,6 @@
 import PortfolioImage from "@/components/Portfolio/PortfolioImage";
 import { Metadata } from "next";
 import { Fragment } from "react";
-import Link from "next/link";
 const items: PortfolioItem[] = require("../../portfolio.json");
 
 type Params = {
@@ -35,15 +34,18 @@ export default async function Page({params}: Params) {
             <main>
                 <section className="bi-fold">
                     <article>
-                        {project.location && <p><b>Location:</b> {project.location}<br/></p>}
-                        {project.role && <p><b>Role:</b> {project.role}<br/></p>}
+                        {project.location && <p>Location: {project.location}<br/></p>}
+                        {project.role && <p>Role: {project.role}<br/></p>}
                         {project.dates.start && <p>
                             {project.dates.start} - {project.dates.end ? project.dates.end : "present"}<br/>
                         </p>}
+                        {project.description && <p>{renderText(project.description)}</p>}
                     </article>
                     <article>
-                        {project.description && <p>{renderText(project.description)}</p>}
                         {project.extraInformation && <p>{renderText(project.extraInformation)}</p>}
+                        {project.photographer && <p>
+                            Photographer{project.photographer.replace(/,\s|\s&\s|\sand\s/gm, "") !== project.photographer ? "s" : ""}: {project.photographer}
+                        </p>}
                     </article>
                 </section>
                 <hr></hr>

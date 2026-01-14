@@ -19,3 +19,7 @@ textarea {
 input[type="submit"] {
     width: 10em;
 }
+
+input {
+    width: 30rem;
+}

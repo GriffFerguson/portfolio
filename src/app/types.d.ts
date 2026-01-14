@@ -9,5 +9,7 @@ type PortfolioItem = {
     description?: string,
     extraInformation: string,
     images: string[],
-    slug: string
+    photographer: string,
+    slug: string,
+    type: "musical" | "play"
 }

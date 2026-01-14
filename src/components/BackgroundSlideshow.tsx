@@ -1,6 +1,6 @@
 "use client";
 import "@/styles/Slideshow.scss";
-import { ReactNode, useEffect, useState } from "react";
+import { JSX, ReactNode, useEffect, useState } from "react";
 
 const Images: Array<{src: string, alt: string}> = [
     // {src: "/lonestar_maintenance.jpg", alt: "A moving light undergoing maintenance."},
@@ -29,20 +29,23 @@ export default function BackgroundSlideshow({children}: {children: ReactNode}) {
         while (usedNumbers.indexOf(randNum) != -1) {
             randNum = Math.floor(Math.random() * Images.length)
         }
+        usedNumbers.push(randNum);
         return randNum;
         // return i;
     }))
-    const elems = Images.map((image, i) => {
-        return <BackgroundImage src={image.src} alt={image.alt} order={order[i]} key={i} />;
-    }) 
+    const [elems, setElems] = useState<JSX.Element[]>();
 
     useEffect(() => {
+        setElems(Images.map((image, i) => {
+            return <BackgroundImage src={image.src} alt={image.alt} order={order[i]} key={i} />;
+        }));
+        
         setTimeout(() => {
             let tempOrder = order.map((currentPlace) => {
                 return currentPlace - 1 < -1 ? Images.length - 2 : currentPlace - 1;
             });
             setOrder(tempOrder);
-        }, 10000)
+        }, 8500)
     }, [order]);
     
     return (

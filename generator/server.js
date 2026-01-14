@@ -73,6 +73,7 @@ async function submissionHandler(req) {
         },
         description: fields.description[0],
         extraInformation: fields.extrainfo[0],
+        photographer: fields.photographer[0],
         images: imagePaths
     }
     db.push(item);
@@ -89,7 +90,7 @@ function toDateString(date) {
 }
 
 function generateSlug(fields) {
-    let name = fields.showName[0].toLowerCase().replace(/\s/g, "-");
+    let name = fields.showName[0].toLowerCase().replace(/,|&|-|'|"/gm, "").replace(/\s/g, "-");
     let year = fields.endDate[0].split("-")[0];
     return `${name}-${year}`;
 }
