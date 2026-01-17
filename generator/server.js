@@ -50,13 +50,13 @@ async function submissionHandler(req) {
     }
 
     let imageDir = join(__dirname, "../public", slug)
-    mkdirSync(imageDir);
+    // mkdirSync(imageDir);
     let imagePaths = [];
     for (let i = 0; i < files.images.length; i++) {
         let ext = files.images[i].originalFilename.split(".").at(-1);
         let newImagePath = join(imageDir, `${slug}_pic${i+1}.${ext}`);
         let imageFile = readFileSync(files.images[i].filepath);
-        writeFileSync(newImagePath, imageFile);
+        // writeFileSync(newImagePath, imageFile);
         imagePaths.push(newImagePath.replace(join(__dirname, "../public"), ""));
     }
 
@@ -80,17 +80,16 @@ async function submissionHandler(req) {
     db.push(item);
 
     // order items from most recent to oldest
-    for (var i = 0; i < db.length; i++) {
+    for (var i = 0; i < db.length - 1; i++) {
         let [month, year] = toNumericDate(db[i].dates.end);
-        for (var j = 0; j < db.length; j++) {
+        InnerLoop: for (var j = i + 1; j < db.length; j++) {
             let [comparisonMonth, comparisonYear] = toNumericDate(db[j].dates.end);
-
-            // || month < comparisonMonth
-            if (year <= comparisonYear) {
+        
+            if (year < comparisonYear) {
                 let temp = db[i];
                 db[i] = db[j];
                 db[j] = temp;
-                break;
+                break InnerLoop;
             }
         }
     }
