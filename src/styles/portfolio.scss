@@ -134,6 +134,10 @@ nav#portfolio-grid {
         top: 4rem;
         left: 1rem;
         z-index: 999;
+
+        @media screen and (max-width: 690px) {
+            display: none;
+        }
     }
 
     main {
@@ -141,6 +145,10 @@ nav#portfolio-grid {
 
         section {
             margin: 0 20%;
+
+            @media screen {
+                margin: 0 9%;
+            }
         }
 
         hr {
@@ -161,6 +169,10 @@ nav#portfolio-grid {
             justify-content: center;
             align-items: center;
 
+            @media screen and (max-width: 600px) {
+                margin: 0 5%;
+            }
+
             .portfolio-image {
                 width: 49.5%;
                 height: auto;
@@ -178,6 +190,10 @@ nav#portfolio-grid {
                         margin-left: -5%;
                         margin-top: -5%;
                     }
+                }
+
+                @media screen and (max-width: 495px) {
+                    width: 99%;
                 }
             }
         }

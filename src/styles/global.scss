@@ -54,6 +54,11 @@ b, strong {
     display: grid;
     grid-template-columns: 49.5% 49.5%;
     gap: 1%;
+
+    @media screen and (max-width: 780px) {
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 // FONTS
