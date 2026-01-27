@@ -13,6 +13,18 @@ nav#main-nav {
     display: grid;
     grid-template-columns: 50% 50%;
 
+    @media screen and (max-width: 690px) {
+        grid-template-columns: 100%;
+        
+        & > a, img {
+            display: none;
+        }
+
+        #nav-links {
+            justify-content: center !important;
+        }
+    }
+
     &:hover {
         background-color: rgba(0,0,0,1);
         opacity: 100%;

@@ -50,13 +50,13 @@ async function submissionHandler(req) {
     }
 
     let imageDir = join(__dirname, "../public", slug)
-    // mkdirSync(imageDir);
+    mkdirSync(imageDir);
     let imagePaths = [];
     for (let i = 0; i < files.images.length; i++) {
         let ext = files.images[i].originalFilename.split(".").at(-1);
         let newImagePath = join(imageDir, `${slug}_pic${i+1}.${ext}`);
         let imageFile = readFileSync(files.images[i].filepath);
-        // writeFileSync(newImagePath, imageFile);
+        writeFileSync(newImagePath, imageFile);
         imagePaths.push(newImagePath.replace(join(__dirname, "../public"), ""));
     }
 
@@ -81,15 +81,16 @@ async function submissionHandler(req) {
 
     // order items from most recent to oldest
     for (var i = 0; i < db.length - 1; i++) {
-        let [month, year] = toNumericDate(db[i].dates.end);
-        InnerLoop: for (var j = i + 1; j < db.length; j++) {
-            let [comparisonMonth, comparisonYear] = toNumericDate(db[j].dates.end);
-        
-            if (year < comparisonYear) {
-                let temp = db[i];
-                db[i] = db[j];
-                db[j] = temp;
-                break InnerLoop;
+        let timestamp = toComparableDate(db[i].dates.end);
+        for (var j = i + 1; j < db.length; j++) {
+            let comparisonTimestamp = toComparableDate(db[j].dates.end);
+            console.log(i, j, timestamp, comparisonTimestamp, db.map((item) => {
+                return toComparableDate(item.dates.end)
+            }))
+            if (timestamp < comparisonTimestamp) {
+                let temp = db[j];
+                db[j] = db[i];
+                db[i] = temp;
             }
         }
     }
@@ -105,7 +106,7 @@ function toDateString(date) {
     });
 }
 
-function toNumericDate(date) {
+function toComparableDate(date) {
     let [month, year] = date.split(" ");
     let monthNum = 0;
     switch (month) {
@@ -147,7 +148,7 @@ function toNumericDate(date) {
             break;
     }
     
-    return [monthNum, parseInt(year)];
+    return parseInt(`${year}${monthNum < 10 ? "0" + monthNum : monthNum}`);
 }
 
 function generateSlug(fields) {

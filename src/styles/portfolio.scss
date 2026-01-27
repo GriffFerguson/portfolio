@@ -10,11 +10,28 @@ nav#portfolio-grid {
             gap: 1%;
             flex-wrap: wrap;
 
+            @media screen and (max-width: 720px) {
+                gap: 2ch;
+            }
+
             .portfolio-item {
                 width: 24.25%;
                 aspect-ratio: 4/3;
                 position: relative;
                 margin-bottom: 1%;
+
+                @media screen and (max-width: 1600px) {
+                    width: 32%;
+                }
+
+                @media screen and (max-width: 1200px) {
+                    width: 49%;
+                }
+
+                @media screen and (max-width: 720px) {
+                    width: 99%;
+                    aspect-ratio: 5/2;
+                }
 
                 &-thumbnail {
                     width: 100%;
@@ -41,11 +58,31 @@ nav#portfolio-grid {
                     h3 {
                         font-weight: 500;
                         font-size: 1.8rem;
+                        margin: 1ch 0;
+
+                        @media screen and (max-width: 850px) {
+                            font-size: 1.6rem;
+                        }
+
+                        @media screen and (max-width: 850px) {
+                            font-size: 1.4rem;
+                        }
                     }
 
                     p {
                         font-weight: 300;
-                        font-size: 1.15rem;
+                        font-size: 1.12rem;
+                        padding: 1ch 2ch;
+                        margin: 0;
+
+                        @media screen and (max-width: 850px) {
+                            font-size: 1rem;
+                        }
+
+                        @media screen and (max-width: 600px) {
+                            // font-size: 0.9rem;
+                            padding: 0.5ch 0.9ch;
+                        }
                     }
 
                     &:hover {
