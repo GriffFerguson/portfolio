@@ -1,0 +1,12 @@
+main.error {
+    margin: 7rem 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+
+    h1, p {
+        text-align: center;
+    }
+}

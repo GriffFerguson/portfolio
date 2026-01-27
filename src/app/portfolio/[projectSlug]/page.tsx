@@ -9,6 +9,12 @@ type Params = {
     }>
 }
 
+export function generateStaticParams() {
+    return items.map(item => {
+        return {projectSlug: item.slug};
+    })
+}
+
 export async function generateMetadata({params}: Params): Promise<Metadata> {
     const projectSlug = (await params).projectSlug;
 
