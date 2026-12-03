@@ -34,7 +34,8 @@ export default function Home() {
                 <p>
                     <b>Email:</b> <a href="mailto:griffin@griffinferguson.org">griffin@griffinferguson.org</a>
                     <br/>
-                    <b>Phone:</b> (832) 888-1184 <em>(text is preferred over non-scheduled calls)</em>
+                    <b>Phone:</b> (832) 888-1184 
+                    {/* <em>(text is preferred over non-scheduled calls)</em> */}
                 </p>
                 <p>
                     <a 

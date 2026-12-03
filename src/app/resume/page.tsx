@@ -10,7 +10,7 @@ export default function Page() {
     return (
         <main className="resume">
             <iframe src="/resume.pdf" title="Griffin Ferguson's Resume"></iframe>
-            <p>Updated March 10, 2026</p>
+            <p>Updated December 3, 2026</p>
         </main>
     )
 }
